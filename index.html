@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KGCAS Technical Team – LeetCode & HackerRank Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:       #D32F2F;
+      --red-light: #FFEBEE;
+      --red-mid:   #EF5350;
+      --navy:      #0D1B3E;
+      --navy-mid:  #1A2F5E;
+      --white:     #FFFFFF;
+      --off-white: #F9FAFB;
+      --gray-100:  #F3F4F6;
+      --gray-200:  #E5E7EB;
+      --gray-400:  #9CA3AF;
+      --gray-600:  #4B5563;
+      --gray-800:  #1F2937;
+      --code-bg:   #1E1E2E;
+      --code-text: #CDD6F4;
+      --green:     #16A34A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--gray-800);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 3px solid var(--red);
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand { text-decoration: none; line-height: 1.1; }
+    .brand-kgcas {
+      display: block;
+      font-size: 1.45rem; font-weight: 900; letter-spacing: -.5px;
+      color: var(--navy);
+    }
+    .brand-sub {
+      display: block;
+      font-size: .7rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--red);
+    }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; font-size: .82rem; font-weight: 600;
+      color: var(--gray-600); padding: 6px 12px; border-radius: 6px;
+      transition: background .2s, color .2s;
+    }
+    .nav-links a:hover { background: var(--red-light); color: var(--red); }
+
+    /* ── HERO ────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #C62828 100%);
+      color: var(--white);
+      padding: 80px 24px 72px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; max-width: 780px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(211,47,47,.25); border: 1px solid rgba(211,47,47,.5);
+      color: #FFCDD2; font-size: .78rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 5px 16px; border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: #EF9A9A; }
+    .hero p {
+      font-size: 1.05rem; color: rgba(255,255,255,.8);
+      max-width: 560px; margin: 0 auto 32px;
+    }
+    .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--red); color: var(--white);
+      padding: 13px 28px; border-radius: 8px;
+      font-weight: 700; font-size: .9rem; text-decoration: none;
+      transition: background .2s, transform .15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #B71C1C; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,.4);
+      padding: 13px 28px; border-radius: 8px;
+      font-weight: 700; font-size: .9rem; text-decoration: none;
+      transition: border-color .2s, background .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+
+    /* ── PLATFORM CARDS ──────────────────────────────── */
+    .section { padding: 72px 24px; }
+    .section-alt { background: var(--off-white); }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-size: .75rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800;
+      color: var(--navy); margin-bottom: 10px;
+    }
+    .section-desc { color: var(--gray-600); max-width: 560px; margin-bottom: 40px; }
+
+    .platform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    @media(max-width:700px){ .platform-grid { grid-template-columns: 1fr; } }
+
+    .platform-card {
+      background: var(--white); border-radius: 16px;
+      border: 2px solid var(--gray-200);
+      padding: 32px; transition: border-color .2s, box-shadow .2s;
+    }
+    .platform-card:hover { border-color: var(--red); box-shadow: 0 8px 32px rgba(211,47,47,.12); }
+    .platform-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 18px;
+    }
+    .icon-lc { background: #FFF3E0; }
+    .icon-hr { background: #E8F5E9; }
+    .platform-card h3 { font-size: 1.25rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .platform-card p { color: var(--gray-600); font-size: .92rem; margin-bottom: 18px; }
+    .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      background: var(--gray-100); color: var(--gray-600);
+      font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 20px;
+    }
+    .tag-red { background: var(--red-light); color: var(--red); }
+
+    /* ── VIDEO SECTION ───────────────────────────────── */
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .video-card {
+      background: var(--white); border-radius: 14px;
+      border: 2px solid var(--gray-200); overflow: hidden;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+      text-decoration: none; color: inherit; display: block;
+    }
+    .video-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(211,47,47,.15); border-color: var(--red); }
+    .video-thumb {
+      position: relative; width: 100%; padding-top: 56.25%;
+      overflow: hidden; background: #000;
+    }
+    .video-thumb img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .play-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,.35);
+      transition: background .2s;
+    }
+    .video-card:hover .play-overlay { background: rgba(211,47,47,.55); }
+    .play-btn {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--red); display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,.4);
+    }
+    .play-btn svg { width: 20px; height: 20px; fill: white; margin-left: 3px; }
+    .platform-pill {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--red); color: white;
+      font-size: .68rem; font-weight: 700; letter-spacing: .5px;
+      padding: 3px 10px; border-radius: 20px;
+    }
+    .video-info { padding: 18px 20px; }
+    .video-meta { font-size: .72rem; font-weight: 600; color: var(--red); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .video-title { font-size: .95rem; font-weight: 700; color: var(--navy); line-height: 1.35; }
+
+    /* ── PROBLEM SECTION ─────────────────────────────── */
+    .problem-wrapper { display: flex; flex-direction: column; gap: 56px; }
+
+    .problem-block {
+      background: var(--white); border-radius: 20px;
+      border: 2px solid var(--gray-200); overflow: hidden;
+    }
+    .problem-header {
+      padding: 28px 36px;
+      border-bottom: 2px solid var(--gray-200);
+      display: flex; align-items: center; gap: 16px;
+      flex-wrap: wrap;
+    }
+    .problem-badge {
+      font-size: .72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 20px;
+    }
+    .badge-lc { background: #FFF3E0; color: #E65100; }
+    .badge-hr { background: #E8F5E9; color: #2E7D32; }
+    .difficulty {
+      font-size: .72rem; font-weight: 700; padding: 5px 12px; border-radius: 20px;
+    }
+    .easy { background: #E8F5E9; color: #2E7D32; }
+    .problem-header h2 { font-size: 1.4rem; font-weight: 800; color: var(--navy); flex: 1; }
+    .problem-body { padding: 32px 36px; }
+    @media(max-width:600px){ .problem-header, .problem-body { padding: 20px; } }
+
+    /* problem sub-components */
+    .problem-stmt {
+      background: var(--off-white); border-left: 4px solid var(--red);
+      border-radius: 0 10px 10px 0; padding: 20px 24px; margin-bottom: 28px;
+    }
+    .problem-stmt p { color: var(--gray-800); font-size: .95rem; }
+
+    .example-box {
+      background: var(--gray-100); border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 28px;
+    }
+    .example-box h4 { font-size: .8rem; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+    .io-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
+    .io-item { flex: 1; min-width: 140px; }
+    .io-label { font-size: .72rem; font-weight: 700; color: var(--gray-400); text-transform: uppercase; margin-bottom: 4px; }
+    .io-val { font-family: 'Fira Code', monospace; font-size: .9rem; color: var(--navy); font-weight: 600; }
+    .io-explain { font-size: .85rem; color: var(--gray-600); margin-top: 8px; }
+
+    .approach-title {
+      font-size: 1.05rem; font-weight: 800; color: var(--navy);
+      margin: 28px 0 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .step-badge {
+      background: var(--red); color: white;
+      font-size: .7rem; font-weight: 700; padding: 3px 10px; border-radius: 12px;
+    }
+
+    /* dry run table */
+    .dry-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: .87rem; }
+    .dry-table th {
+      background: var(--navy); color: white; padding: 10px 14px;
+      text-align: left; font-size: .78rem; font-weight: 700; letter-spacing: .5px;
+    }
+    .dry-table th:first-child { border-radius: 8px 0 0 0; }
+    .dry-table th:last-child { border-radius: 0 8px 0 0; }
+    .dry-table td { padding: 10px 14px; border-bottom: 1px solid var(--gray-200); }
+    .dry-table tr:last-child td { border-bottom: none; }
+    .dry-table tr:nth-child(even) td { background: var(--off-white); }
+    .check { color: var(--green); font-weight: 700; }
+    .cross { color: var(--red); font-weight: 700; }
+
+    /* code block */
+    .code-tabs { display: flex; gap: 0; margin-bottom: 0; }
+    .code-tab {
+      padding: 9px 20px; font-size: .8rem; font-weight: 700;
+      cursor: pointer; border-radius: 8px 8px 0 0;
+      background: var(--gray-200); color: var(--gray-600);
+      border: none; transition: background .15s, color .15s;
+    }
+    .code-tab.active { background: var(--code-bg); color: #CBA6F7; }
+    .code-block {
+      background: var(--code-bg); border-radius: 0 8px 8px 8px;
+      padding: 24px; overflow-x: auto; margin-bottom: 24px;
+    }
+    .code-block pre {
+      font-family: 'Fira Code', monospace; font-size: .85rem;
+      color: var(--code-text); line-height: 1.65; white-space: pre;
+    }
+    .kw { color: #CBA6F7; }
+    .fn { color: #89B4FA; }
+    .cm { color: #6C7086; font-style: italic; }
+    .str { color: #A6E3A1; }
+    .num { color: #FAB387; }
+    .cls { color: #F9E2AF; }
+    .op { color: #89DCEB; }
+
+    /* step list */
+    .step-list { list-style: none; counter-reset: steps; display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+    .step-list li {
+      counter-increment: steps;
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px 18px; background: var(--off-white); border-radius: 10px;
+      border-left: 3px solid var(--red);
+    }
+    .step-num {
+      min-width: 28px; height: 28px; border-radius: 50%;
+      background: var(--red); color: white;
+      font-size: .78rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .step-list li p { font-size: .9rem; color: var(--gray-800); }
+    .step-list li code {
+      font-family: 'Fira Code', monospace; font-size: .82rem;
+      background: var(--gray-200); padding: 1px 6px; border-radius: 4px;
+      color: var(--navy);
+    }
+
+    /* visual trace */
+    .trace-box {
+      background: var(--code-bg); border-radius: 12px;
+      padding: 22px 26px; margin-bottom: 24px;
+    }
+    .trace-box pre {
+      font-family: 'Fira Code', monospace; font-size: .82rem;
+      color: #89DCEB; line-height: 1.8; white-space: pre-wrap;
+    }
+    .trace-comment { color: #6C7086; }
+    .trace-highlight { color: #A6E3A1; }
+
+    /* complexity */
+    .complexity-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+    .complexity-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--off-white); border: 1.5px solid var(--gray-200);
+      border-radius: 10px; padding: 12px 18px;
+    }
+    .complexity-pill .cp-label { font-size: .72rem; font-weight: 700; color: var(--gray-400); text-transform: uppercase; }
+    .complexity-pill .cp-val { font-family: 'Fira Code', monospace; font-size: .95rem; font-weight: 700; color: var(--navy); }
+
+    /* pattern box */
+    .pattern-box {
+      background: linear-gradient(135deg, var(--navy) 0%, #1A2F5E 100%);
+      border-radius: 14px; padding: 24px 28px; margin-bottom: 28px;
+    }
+    .pattern-box h4 { color: #EF9A9A; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+    .pattern-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pattern-tag {
+      background: rgba(255,255,255,.1); color: white;
+      font-size: .8rem; font-weight: 600; padding: 5px 12px; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+
+    /* ── PRACTICE SECTION ────────────────────────────── */
+    .practice-intro {
+      background: linear-gradient(135deg, #B71C1C 0%, var(--navy) 100%);
+      border-radius: 20px; padding: 36px 40px;
+      display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .practice-intro-text { flex: 1; min-width: 220px; }
+    .practice-intro-text h2 { color: white; font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+    .practice-intro-text p { color: rgba(255,255,255,.8); font-size: .95rem; }
+    .practice-intro-icon { font-size: 4rem; }
+
+    .practice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media(max-width:700px){ .practice-grid { grid-template-columns: 1fr; } }
+
+    .practice-card {
+      background: var(--white); border-radius: 14px;
+      border: 2px solid var(--gray-200); padding: 26px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .practice-card:hover { border-color: var(--red); box-shadow: 0 6px 24px rgba(211,47,47,.1); }
+    .practice-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .practice-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
+    .practice-platform {
+      font-size: .68rem; font-weight: 700; padding: 4px 10px; border-radius: 20px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .pp-lc { background: #FFF3E0; color: #E65100; }
+    .pp-hr { background: #E8F5E9; color: #2E7D32; }
+    .practice-card p { font-size: .87rem; color: var(--gray-600); margin-bottom: 16px; }
+    .practice-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--red); font-size: .85rem; font-weight: 700; text-decoration: none;
+    }
+    .practice-link:hover { text-decoration: underline; }
+    .practice-link svg { width: 14px; height: 14px; }
+
+    /* ── TIPS ───────────────────────────────────────── */
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+    .tip-card {
+      background: var(--white); border-radius: 14px;
+      border: 2px solid var(--gray-200); padding: 24px;
+      transition: border-color .2s;
+    }
+    .tip-card:hover { border-color: var(--red); }
+    .tip-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .tip-card h4 { font-size: .98rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .tip-card p { font-size: .85rem; color: var(--gray-600); line-height: 1.55; }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.7);
+      padding: 40px 24px;
+      text-align: center;
+    }
+    footer .brand-kgcas { color: white; font-size: 1.3rem; display: inline-block; }
+    footer .brand-sub { color: #EF9A9A; display: inline-block; margin-left: 4px; }
+    footer p { margin-top: 12px; font-size: .85rem; }
+    footer a { color: #EF9A9A; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── DIVIDER ─────────────────────────────────────── */
+    .red-divider { width: 60px; height: 4px; background: var(--red); border-radius: 2px; margin: 0 0 24px; }
+
+    /* ── RESPONSIVE NAV ──────────────────────────────── */
+    @media(max-width:760px){
+      .nav-links { display: none; }
+    }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .5s; }
+    .revealed { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#">
+      <span class="brand-kgcas">KGCAS</span>
+      <span class="brand-sub">Technical Team</span>
+    </a>
+    <div class="nav-links">
+      <a href="#platforms">Platforms</a>
+      <a href="#videos">Videos</a>
+      <a href="#problems">Problems</a>
+      <a href="#practice">Practice</a>
+      <a href="#tips">Tips</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">Student Learning Resource</span>
+    <h1>Master <span>LeetCode</span> &amp;<br/>HackerRank</h1>
+    <p>Your complete guide to getting started with competitive programming — from account creation to solving your first problems.</p>
+    <div class="hero-ctas">
+      <a href="#videos" class="btn-primary">Watch Tutorials</a>
+      <a href="#problems" class="btn-outline">Explore Problems</a>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="section" id="platforms">
+  <div class="container">
+    <p class="section-label">What you'll learn</p>
+    <h2 class="section-title">Two Platforms, One Goal</h2>
+    <p class="section-desc">Both platforms are used by top companies to assess developer skills. Here's what makes each unique.</p>
+    <div class="red-divider"></div>
+    <div class="platform-grid reveal">
+      <div class="platform-card">
+        <div class="platform-icon icon-lc">🟡</div>
+        <h3>LeetCode</h3>
+        <p>The #1 platform for coding interview preparation. Used by engineers at FAANG companies. Practice Data Structures &amp; Algorithms with thousands of problems.</p>
+        <div class="tag-row">
+          <span class="tag">DSA Focus</span>
+          <span class="tag">Interview Prep</span>
+          <span class="tag-red tag">Free + Premium</span>
+        </div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon icon-hr">🟢</div>
+        <h3>HackerRank</h3>
+        <p>Great for beginners with domain-specific tracks (Java, Python, SQL). Many companies use HackerRank to directly assess and hire developers.</p>
+        <div class="tag-row">
+          <span class="tag">Beginner Friendly</span>
+          <span class="tag">Domain Tracks</span>
+          <span class="tag-red tag">Free</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="section section-alt" id="videos">
+  <div class="container">
+    <p class="section-label">Video Tutorials</p>
+    <h2 class="section-title">Watch &amp; Learn</h2>
+    <p class="section-desc">Step-by-step video guides to get you started — from creating your account to solving your first problem.</p>
+    <div class="red-divider"></div>
+    <div class="video-grid reveal">
+
+      <!-- Video 1: LeetCode Account Creation -->
+      <a class="video-card" href="https://www.youtube.com/watch?v=XauPVGZWYfo" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/XauPVGZWYfo/hqdefault.jpg" alt="LeetCode Account Creation" loading="lazy"/>
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <span class="platform-pill">LeetCode</span>
+        </div>
+        <div class="video-info">
+          <p class="video-meta">Step 1 · Account Setup</p>
+          <p class="video-title">How to Create Your LeetCode Account</p>
+        </div>
+      </a>
+
+      <!-- Video 2: HackerRank Account Creation -->
+      <a class="video-card" href="https://youtu.be/opBy6xOvYq8?si=KQ4sIAmqoGjcxBMP" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/opBy6xOvYq8/hqdefault.jpg" alt="HackerRank Account Creation" loading="lazy"/>
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <span class="platform-pill">HackerRank</span>
+        </div>
+        <div class="video-info">
+          <p class="video-meta">Step 2 · Account Setup</p>
+          <p class="video-title">How to Create Your HackerRank Account</p>
+        </div>
+      </a>
+
+      <!-- Video 3: Solve LeetCode -->
+      <a class="video-card" href="https://youtu.be/xTggu9C6PlU?si=3YKOUipEqUCOeRr5" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/xTggu9C6PlU/hqdefault.jpg" alt="Solve Basic Problem in LeetCode" loading="lazy"/>
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <span class="platform-pill">LeetCode</span>
+        </div>
+        <div class="video-info">
+          <p class="video-meta">Step 3 · Problem Solving</p>
+          <p class="video-title">How to Solve Your First Problem on LeetCode</p>
+        </div>
+      </a>
+
+      <!-- Video 4: Solve HackerRank -->
+      <a class="video-card" href="https://www.youtube.com/watch?v=Uy5zgBwFEzU" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/Uy5zgBwFEzU/hqdefault.jpg" alt="Solve Basic Problem in HackerRank" loading="lazy"/>
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <span class="platform-pill">HackerRank</span>
+        </div>
+        <div class="video-info">
+          <p class="video-meta">Step 4 · Problem Solving</p>
+          <p class="video-title">How to Solve Your First Problem on HackerRank</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section class="section" id="problems">
+  <div class="container">
+    <p class="section-label">Guided Problems</p>
+    <h2 class="section-title">Problem Walkthroughs</h2>
+    <p class="section-desc">Complete explanations with dry runs, code in Java &amp; Python, and step-by-step logic — understand every line.</p>
+    <div class="red-divider"></div>
+
+    <div class="problem-wrapper">
+
+      <!-- ═══════════════════════════════════════════════════
+           PROBLEM 1: TWO SUM (LEETCODE)
+      ═══════════════════════════════════════════════════ -->
+      <div class="problem-block reveal">
+        <div class="problem-header">
+          <span class="problem-badge badge-lc">LeetCode</span>
+          <span class="difficulty easy">Easy</span>
+          <h2>Problem #1: Two Sum</h2>
+        </div>
+        <div class="problem-body">
+
+          <div class="problem-stmt">
+            <p><strong>Problem Statement:</strong> Given an array of integers <code style="font-family:'Fira Code',monospace;background:var(--gray-200);padding:2px 6px;border-radius:4px">nums</code> and an integer <code style="font-family:'Fira Code',monospace;background:var(--gray-200);padding:2px 6px;border-radius:4px">target</code>, return the <strong>indices</strong> of the two numbers such that they add up to the target.</p>
+          </div>
+
+          <div class="example-box">
+            <h4>Example</h4>
+            <div class="io-row">
+              <div class="io-item">
+                <div class="io-label">Input</div>
+                <div class="io-val">nums = [2, 7, 11, 15]<br/>target = 9</div>
+              </div>
+              <div class="io-item">
+                <div class="io-label">Output</div>
+                <div class="io-val">[0, 1]</div>
+              </div>
+            </div>
+            <p class="io-explain">Because <strong>nums[0] + nums[1] = 2 + 7 = 9</strong></p>
+          </div>
+
+          <!-- Approach 1: Brute Force -->
+          <p class="approach-title">
+            <span class="step-badge">Approach 1</span> Brute Force
+          </p>
+          <p style="color:var(--gray-600);font-size:.9rem;margin-bottom:14px">Check every possible pair. Take the first element and compare it with all remaining elements. If their sum equals the target, return those indices.</p>
+
+          <div style="display:flex;gap:8px;margin-bottom:10px">
+            <button class="code-tab active" onclick="showTab('lc-bf','java')">Java</button>
+            <button class="code-tab" onclick="showTab('lc-bf','python')">Python</button>
+          </div>
+          <div id="lc-bf-java" class="code-block">
+<pre><span class="kw">class</span> <span class="cls">Solution</span> {
+    <span class="kw">public int</span>[] <span class="fn">twoSum</span>(<span class="kw">int</span>[] nums, <span class="kw">int</span> target) {
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; nums.length; i++) {
+            <span class="kw">for</span> (<span class="kw">int</span> j = i + <span class="num">1</span>; j &lt; nums.length; j++) {
+                <span class="kw">if</span> (nums[i] + nums[j] == target) {
+                    <span class="kw">return new int</span>[]{i, j};
+                }
+            }
+        }
+        <span class="kw">return new int</span>[]{};
+    }
+}</pre>
+          </div>
+          <div id="lc-bf-python" class="code-block" style="display:none">
+<pre><span class="kw">class</span> <span class="cls">Solution</span>:
+    <span class="kw">def</span> <span class="fn">twoSum</span>(<span class="kw">self</span>, nums, target):
+        n = len(nums)
+        <span class="kw">for</span> i <span class="kw">in</span> range(n):
+            <span class="kw">for</span> j <span class="kw">in</span> range(i + <span class="num">1</span>, n):
+                <span class="kw">if</span> nums[i] + nums[j] == target:
+                    <span class="kw">return</span> [i, j]</pre>
+          </div>
+
+          <div class="complexity-row">
+            <div class="complexity-pill">
+              <span class="cp-label">Time</span>
+              <span class="cp-val">O(n²)</span>
+            </div>
+            <div class="complexity-pill">
+              <span class="cp-label">Space</span>
+              <span class="cp-val">O(1)</span>
+            </div>
+          </div>
+
+          <!-- Approach 2: HashMap -->
+          <p class="approach-title">
+            <span class="step-badge">Approach 2</span> HashMap — Optimal Solution
+          </p>
+          <p style="color:var(--gray-600);font-size:.9rem;margin-bottom:16px"><strong>Main Idea:</strong> Instead of checking all pairs, store numbers you've already seen. For each number, calculate <code style="font-family:'Fira Code',monospace;background:var(--gray-200);padding:2px 5px;border-radius:4px">complement = target - current_number</code>. If complement already exists in the HashMap, the answer is found!</p>
+
+          <p class="approach-title" style="font-size:.95rem;margin-top:0">Step-by-Step Dry Run</p>
+
+          <div class="trace-box">
+<pre><span class="cm">// Input: nums = [2, 7, 11, 15], target = 9</span>
+
+<span class="trace-highlight">i=0 | num=2 | need = 9-2 = 7 | Map={} | 7 not in Map → store {2:0}</span>
+<span class="trace-highlight">i=1 | num=7 | need = 9-7 = 2 | Map={2:0} | ✅ 2 IS in Map!</span>
+<span class="cm">→ Return [map.get(2), 1] = [0, 1]</span></pre>
+          </div>
+
+          <div class="example-box" style="margin-bottom:24px">
+            <h4>Dry Run Table — nums = [2, 7, 11, 15], target = 9</h4>
+            <table class="dry-table">
+              <tr><th>i</th><th>num</th><th>complement (need)</th><th>HashMap state</th><th>Found?</th></tr>
+              <tr><td>0</td><td>2</td><td>9 − 2 = <strong>7</strong></td><td>{}</td><td><span class="cross">No → store {2:0}</span></td></tr>
+              <tr><td>1</td><td>7</td><td>9 − 7 = <strong>2</strong></td><td>{2:0}</td><td><span class="check">✅ Yes! Return [0,1]</span></td></tr>
+            </table>
+          </div>
+
+          <!-- HashMap Step-by-Step -->
+          <p class="approach-title" style="font-size:.95rem;margin-top:0">Java — Step-by-Step Explanation</p>
+          <div style="display:flex;gap:8px;margin-bottom:10px">
+            <button class="code-tab active" onclick="showTab('lc-opt','java')">Java</button>
+            <button class="code-tab" onclick="showTab('lc-opt','python')">Python</button>
+          </div>
+          <div id="lc-opt-java" class="code-block">
+<pre><span class="kw">import</span> java.util.HashMap;
+
+<span class="kw">class</span> <span class="cls">Solution</span> {
+    <span class="kw">public int</span>[] <span class="fn">twoSum</span>(<span class="kw">int</span>[] nums, <span class="kw">int</span> target) {
+        HashMap&lt;Integer, Integer&gt; map = <span class="kw">new</span> HashMap&lt;&gt;();
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; nums.length; i++) {
+            <span class="kw">int</span> complement = target - nums[i]; <span class="cm">// What number do we need?</span>
+
+            <span class="kw">if</span> (map.containsKey(complement)) { <span class="cm">// Already seen it?</span>
+                <span class="kw">return new int</span>[]{map.get(complement), i}; <span class="cm">// Yes! Return both indices</span>
+            }
+
+            map.put(nums[i], i); <span class="cm">// Store current number and its index</span>
+        }
+        <span class="kw">return new int</span>[]{};
+    }
+}</pre>
+          </div>
+          <div id="lc-opt-python" class="code-block" style="display:none">
+<pre><span class="kw">class</span> <span class="cls">Solution</span>:
+    <span class="kw">def</span> <span class="fn">twoSum</span>(<span class="kw">self</span>, nums, target):
+        seen = {}  <span class="cm"># HashMap: value → index</span>
+
+        <span class="kw">for</span> i, num <span class="kw">in</span> enumerate(nums):
+            complement = target - num  <span class="cm"># What do we need?</span>
+
+            <span class="kw">if</span> complement <span class="kw">in</span> seen:   <span class="cm"># Already stored?</span>
+                <span class="kw">return</span> [seen[complement], i]
+
+            seen[num] = i  <span class="cm"># Store current number</span></pre>
+          </div>
+
+          <ul class="step-list">
+            <li><span class="step-num">1</span><p>Create an empty HashMap: <code>map = new HashMap&lt;&gt;()</code> — this stores each number and its index as we visit them.</p></li>
+            <li><span class="step-num">2</span><p>For each number, calculate the complement: <code>complement = target - nums[i]</code>. This is the number we need to find.</p></li>
+            <li><span class="step-num">3</span><p>Check if complement is already in the map: <code>map.containsKey(complement)</code>. If yes — we found our pair!</p></li>
+            <li><span class="step-num">4</span><p>If not found, store the current number: <code>map.put(nums[i], i)</code> for future lookups.</p></li>
+            <li><span class="step-num">5</span><p>Return both indices: <code>return new int[]{map.get(complement), i}</code></p></li>
+          </ul>
+
+          <!-- Interview trick -->
+          <div class="example-box">
+            <h4>🎯 Interview Explanation — Easy Way to Remember</h4>
+            <p style="font-size:.88rem;color:var(--gray-600);margin-bottom:12px">Suppose: nums = [3, 2, 4], target = 6</p>
+            <table class="dry-table">
+              <tr><th>Step</th><th>Current</th><th>Need (6 − current)</th><th>HashMap</th><th>Result</th></tr>
+              <tr><td>1</td><td>3</td><td>6−3 = 3</td><td>{}</td><td>Not found → Store {3:0}</td></tr>
+              <tr><td>2</td><td>2</td><td>6−2 = 4</td><td>{3:0}</td><td>Not found → Store {2:1}</td></tr>
+              <tr><td>3</td><td>4</td><td>6−4 = 2</td><td>{3:0, 2:1}</td><td><span class="check">✅ 2 found at index 1 → Return [1,2]</span></td></tr>
+            </table>
+          </div>
+
+          <div class="complexity-row">
+            <div class="complexity-pill">
+              <span class="cp-label">Time</span>
+              <span class="cp-val">O(n)</span>
+            </div>
+            <div class="complexity-pill">
+              <span class="cp-label">Space</span>
+              <span class="cp-val">O(n)</span>
+            </div>
+          </div>
+
+          <div class="pattern-box">
+            <h4>🔁 This HashMap Pattern Also Applies To</h4>
+            <div class="pattern-tags">
+              <span class="pattern-tag">Two Sum</span>
+              <span class="pattern-tag">Contains Duplicate</span>
+              <span class="pattern-tag">Subarray Sum Equals K</span>
+              <span class="pattern-tag">Majority Element</span>
+              <span class="pattern-tag">Longest Consecutive Sequence</span>
+              <span class="pattern-tag">Happy Number</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════
+           PROBLEM 2: BIRTHDAY CAKE CANDLES (HACKERRANK)
+      ═══════════════════════════════════════════════════ -->
+      <div class="problem-block reveal">
+        <div class="problem-header">
+          <span class="problem-badge badge-hr">HackerRank</span>
+          <span class="difficulty easy">Easy</span>
+          <h2>Problem #2: Birthday Cake Candles</h2>
+        </div>
+        <div class="problem-body">
+
+          <div class="problem-stmt">
+            <p><strong>Problem Statement:</strong> You are in charge of the cake for a child's birthday. Each candle has a height. The child can only blow out the <strong>tallest candles</strong>. Your task is to count how many candles have the maximum height.</p>
+          </div>
+
+          <div class="example-box">
+            <h4>Example</h4>
+            <div class="io-row">
+              <div class="io-item">
+                <div class="io-label">Input</div>
+                <div class="io-val">candles = [4, 4, 1, 3]</div>
+              </div>
+              <div class="io-item">
+                <div class="io-label">Output</div>
+                <div class="io-val">2</div>
+              </div>
+            </div>
+            <p class="io-explain">Tallest candle height = <strong>4</strong>. Number of candles with height 4 = <strong>2</strong>. So output is <strong>2</strong>.</p>
+          </div>
+
+          <!-- Approach -->
+          <p class="approach-title">
+            <span class="step-badge">Approach</span> Simple Logic — Two Steps
+          </p>
+          <ul class="step-list">
+            <li><span class="step-num">1</span><p><strong>Find the tallest candle.</strong> Use <code>max()</code> or loop through the array. For [4,4,1,3] → max = <strong>4</strong></p></li>
+            <li><span class="step-num">2</span><p><strong>Count how many times the maximum appears.</strong> Loop through and increment a counter every time a candle equals the max height.</p></li>
+          </ul>
+
+          <p class="approach-title" style="font-size:.95rem;margin-top:0">Dry Run — Step by Step</p>
+
+          <div class="example-box">
+            <h4>Dry Run — candles = [3, 2, 1, 3]</h4>
+            <p style="font-size:.85rem;color:var(--gray-600);margin-bottom:12px"><strong>Step 1: Find Maximum</strong> → max = 3</p>
+            <p style="font-size:.85rem;color:var(--gray-600);margin-bottom:10px"><strong>Step 2: Count Occurrences</strong></p>
+            <table class="dry-table">
+              <tr><th>Candle</th><th>Is Equal to max (3)?</th><th>Count</th></tr>
+              <tr><td>3</td><td><span class="check">Yes</span></td><td>1</td></tr>
+              <tr><td>2</td><td><span class="cross">No</span></td><td>1</td></tr>
+              <tr><td>1</td><td><span class="cross">No</span></td><td>1</td></tr>
+              <tr><td>3</td><td><span class="check">Yes</span></td><td>2</td></tr>
+            </table>
+            <p style="margin-top:12px;font-weight:700;color:var(--navy)">Final Answer: 2</p>
+          </div>
+
+          <!-- Visual -->
+          <div class="trace-box">
+<pre><span class="cm">// Visual Representation — candles = [3, 2, 1, 3]</span>
+
+<span class="trace-highlight">Tallest = 3</span>
+
+3 == 3  →  count = 1
+2 == 3  →  <span class="cm">skip</span>
+1 == 3  →  <span class="cm">skip</span>
+3 == 3  →  count = 2
+
+<span class="trace-highlight">Answer = 2 ✅</span></pre>
+          </div>
+
+          <!-- Java -->
+          <div style="display:flex;gap:8px;margin-bottom:10px">
+            <button class="code-tab active" onclick="showTab('hr','java')">Java</button>
+            <button class="code-tab" onclick="showTab('hr','python')">Python</button>
+          </div>
+          <div id="hr-java" class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="cls">Solution</span> {
+    <span class="kw">public static int</span> <span class="fn">birthdayCakeCandles</span>(List&lt;Integer&gt; candles) {
+        <span class="cm">// Step 1: Find the tallest candle</span>
+        <span class="kw">int</span> max = Collections.max(candles);
+
+        <span class="cm">// Step 2: Count candles matching the max height</span>
+        <span class="kw">int</span> count = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> candle : candles) {
+            <span class="kw">if</span> (candle == max) {
+                count++;
+            }
+        }
+        <span class="kw">return</span> count;
+    }
+}</pre>
+          </div>
+          <div id="hr-python" class="code-block" style="display:none">
+<pre><span class="kw">def</span> <span class="fn">birthdayCakeCandles</span>(candles):
+    <span class="cm"># Step 1: Find the tallest candle</span>
+    tallest = max(candles)
+    count = <span class="num">0</span>
+
+    <span class="cm"># Step 2: Count how many match the tallest</span>
+    <span class="kw">for</span> candle <span class="kw">in</span> candles:
+        <span class="kw">if</span> candle == tallest:
+            count += <span class="num">1</span>
+
+    <span class="kw">return</span> count</pre>
+          </div>
+
+          <!-- Java Step-by-Step -->
+          <p class="approach-title" style="font-size:.95rem;margin-top:0">Java Code — Step-by-Step Explanation</p>
+          <ul class="step-list">
+            <li><span class="step-num">1</span><p><strong>Find Maximum Height:</strong> <code>int max = Collections.max(candles);</code> — For [3,2,1,3] → max = 3</p></li>
+            <li><span class="step-num">2</span><p><strong>Initialize Count:</strong> <code>int count = 0;</code> — Start the counter at zero.</p></li>
+            <li><span class="step-num">3</span><p><strong>Traverse List:</strong> <code>for(int candle : candles)</code> — Check every candle one by one.</p></li>
+            <li><span class="step-num">4</span><p><strong>Compare with Maximum:</strong> <code>if(candle == max)</code> — Is this candle the tallest?</p></li>
+            <li><span class="step-num">5</span><p><strong>Increase Count:</strong> <code>count++;</code> — 3==3 → count=1, then 3==3 → count=2</p></li>
+            <li><span class="step-num">6</span><p><strong>Return Result:</strong> <code>return count;</code> — Output: 2</p></li>
+          </ul>
+
+          <div class="pattern-box">
+            <h4>🔁 This Same Pattern Applies To</h4>
+            <div class="pattern-tags">
+              <span class="pattern-tag">Maximum Element Count</span>
+              <span class="pattern-tag">Frequency of Largest Number</span>
+              <span class="pattern-tag">Most Repeated Highest Score</span>
+              <span class="pattern-tag">Tallest Building Count</span>
+              <span class="pattern-tag">Highest Salary Count</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="section section-alt" id="practice">
+  <div class="container">
+    <div class="practice-intro reveal">
+      <div class="practice-intro-text">
+        <h2>🎯 Time to Practice!</h2>
+        <p>You've understood the concepts. Now it's your turn! Try these problems on your own — they use the same patterns you just learned. The more you practice, the more confident you become.</p>
+      </div>
+      <div class="practice-intro-icon">💻</div>
+    </div>
+
+    <div class="practice-grid reveal">
+
+      <div class="practice-card">
+        <div class="practice-card-header">
+          <h3>Two Sum</h3>
+          <span class="practice-platform pp-lc">LeetCode</span>
+        </div>
+        <p>The classic problem you just learned! Return indices of two numbers that add up to target. Practice the HashMap approach. <strong>Difficulty: Easy</strong></p>
+        <a class="practice-link" href="https://leetcode.com/problems/two-sum/" target="_blank" rel="noopener">
+          Practice Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="practice-card">
+        <div class="practice-card-header">
+          <h3>Birthday Cake Candles</h3>
+          <span class="practice-platform pp-hr">HackerRank</span>
+        </div>
+        <p>Count how many candles have the maximum height. Direct application of what you just studied. <strong>Difficulty: Easy</strong></p>
+        <a class="practice-link" href="https://www.hackerrank.com/challenges/birthday-cake-candles/problem" target="_blank" rel="noopener">
+          Practice Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="practice-card">
+        <div class="practice-card-header">
+          <h3>Contains Duplicate</h3>
+          <span class="practice-platform pp-lc">LeetCode</span>
+        </div>
+        <p>Uses the same HashMap pattern as Two Sum. Check if any value appears at least twice in an array. <strong>Difficulty: Easy</strong></p>
+        <a class="practice-link" href="https://leetcode.com/problems/contains-duplicate/" target="_blank" rel="noopener">
+          Practice Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="practice-card">
+        <div class="practice-card-header">
+          <h3>Mini Max Sum</h3>
+          <span class="practice-platform pp-hr">HackerRank</span>
+        </div>
+        <p>Find the minimum and maximum sum of any 4 of the 5 given integers. Great for practicing array traversal. <strong>Difficulty: Easy</strong></p>
+        <a class="practice-link" href="https://www.hackerrank.com/challenges/mini-max-sum/problem" target="_blank" rel="noopener">
+          Practice Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="practice-card">
+        <div class="practice-card-header">
+          <h3>Best Time to Buy &amp; Sell Stock</h3>
+          <span class="practice-platform pp-lc">LeetCode</span>
+        </div>
+        <p>Find the maximum profit from a single buy and sell. Practice with single-pass array traversal. <strong>Difficulty: Easy</strong></p>
+        <a class="practice-link" href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" target="_blank" rel="noopener">
+          Practice Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="practice-card">
+        <div class="practice-card-header">
+          <h3>Staircase</h3>
+          <span class="practice-platform pp-hr">HackerRank</span>
+        </div>
+        <p>Draw a staircase of n steps using # symbols. Great for practicing nested loops and output formatting. <strong>Difficulty: Easy</strong></p>
+        <a class="practice-link" href="https://www.hackerrank.com/challenges/staircase/problem" target="_blank" rel="noopener">
+          Practice Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="section" id="tips">
+  <div class="container">
+    <p class="section-label">Advice from the Team</p>
+    <h2 class="section-title">Tips for Success</h2>
+    <p class="section-desc">From KGCAS Technical Team — how to get the most out of your practice sessions.</p>
+    <div class="red-divider"></div>
+    <div class="tips-grid reveal">
+      <div class="tip-card">
+        <div class="tip-icon">📖</div>
+        <h4>Read the Problem Carefully</h4>
+        <p>Spend 2–3 minutes reading the problem statement before writing any code. Understand what is given (input) and what is expected (output).</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">✏️</div>
+        <h4>Dry Run on Paper First</h4>
+        <p>Before coding, manually trace through a small example like we did above. This prevents bugs and builds confidence in your logic.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🧩</div>
+        <h4>Learn Patterns, Not Memorization</h4>
+        <p>The HashMap pattern solves many problems. Once you see the pattern, you can apply it to new questions quickly.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">⏱️</div>
+        <h4>Practice Daily — Even 20 Minutes</h4>
+        <p>Consistency beats intensity. Solving 1 problem daily is far more effective than solving 10 problems once a week.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🐛</div>
+        <h4>Embrace Error Messages</h4>
+        <p>When your code fails, read the error carefully. It tells you exactly what went wrong. Debugging is a core skill — not a sign of failure.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🚀</div>
+        <h4>Start Easy, Build Up</h4>
+        <p>Always start with Easy problems. Build confidence and understand the patterns before moving to Medium difficulty problems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="brand" href="#" style="text-decoration:none">
+    <span class="brand-kgcas" style="font-size:1.4rem;display:inline-block">KGCAS</span>
+    <span class="brand-sub" style="font-size:.72rem;display:inline-block;margin-left:4px;vertical-align:middle">Technical Team</span>
+  </a>
+  <p style="margin-top:14px">Empowering students to crack coding interviews — one problem at a time.</p>
+  <p style="margin-top:8px;font-size:.8rem">
+    <a href="https://leetcode.com" target="_blank">LeetCode</a> &nbsp;·&nbsp;
+    <a href="https://www.hackerrank.com" target="_blank">HackerRank</a>
+  </p>
+  <p style="margin-top:16px;font-size:.75rem;opacity:.5">© 2025 KGCAS Technical Team. All rights reserved.</p>
+</footer>
+
+<script>
+  // Code tab switching
+  function showTab(group, lang) {
+    const javaEl = document.getElementById(group + '-java');
+    const pyEl   = document.getElementById(group + '-python');
+    if (!javaEl || !pyEl) return;
+
+    const tabs = javaEl.closest('.problem-body') || javaEl.parentElement;
+    // find the tab buttons near this code block
+    const allTabs = document.querySelectorAll('.code-tab');
+
+    if (lang === 'java') {
+      javaEl.style.display = 'block';
+      pyEl.style.display   = 'none';
+    } else {
+      javaEl.style.display = 'none';
+      pyEl.style.display   = 'block';
+    }
+
+    // update button state — find the pair of buttons that triggered this
+    const codeBlock = javaEl.previousElementSibling || javaEl.parentElement.querySelector('.code-tabs');
+    // Generic: find buttons with onclick matching this group
+    document.querySelectorAll('[onclick]').forEach(btn => {
+      const attr = btn.getAttribute('onclick');
+      if (attr && attr.includes(`'${group}'`)) {
+        btn.classList.toggle('active', attr.includes(`'${lang}'`));
+      }
+    });
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('revealed');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
